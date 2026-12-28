@@ -115,6 +115,8 @@ def main():
 
     p = pick_file()
     if not p:
+        alert("已取消。\n\n用法：把 PDF 拖到本程序图标上即可自动拆分；\n"
+              "或重新双击本程序，在文件框里选择试卷 PDF。", "A3 试卷拆分")
         return
     r = ask_scope()
     if r == IDCANCEL:
@@ -123,4 +125,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        # --windowed has no console: never fail silently, always show why
+        alert(traceback.format_exc()[-1800:], "程序出错", MB_ICONERROR)
