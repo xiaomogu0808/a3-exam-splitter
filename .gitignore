@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+*.spec
+*.exe
+*.pdf
+*_A4拆分.pdf
+.DS_Store
+.idea/
+.vscode/
